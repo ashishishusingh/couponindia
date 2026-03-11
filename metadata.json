@@ -1,0 +1,5 @@
+{
+  "name": "Coupon India",
+  "description": "A premium coupon marketplace with AI-powered scanning, location-based deals, and real-time chatbot support.",
+  "requestFramePermissions": ["camera", "geolocation"]
+}

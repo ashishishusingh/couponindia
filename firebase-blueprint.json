@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "User's profile photo URL" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User's role" },
+        "balance": { "type": "number", "description": "User's wallet balance" },
+        "couponsSold": { "type": "number", "description": "Number of coupons sold" },
+        "couponsBought": { "type": "number", "description": "Number of coupons bought" },
+        "isBlocked": { "type": "boolean", "description": "Whether the user is blocked" }
+      },
+      "required": ["uid", "displayName", "email", "role", "balance"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Coupon categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Category ID" },
+        "name": { "type": "string", "description": "Category name" },
+        "icon": { "type": "string", "description": "Icon name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["name"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Notification ID" },
+        "userId": { "type": "string", "description": "Target user ID" },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification message" },
+        "type": { "type": "string", "enum": ["info", "alert", "success"], "description": "Notification type" },
+        "isRead": { "type": "boolean", "description": "Whether the notification is read" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["userId", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Coupon listing information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique coupon ID" },
+        "title": { "type": "string", "description": "Coupon title" },
+        "description": { "type": "string", "description": "Coupon description" },
+        "brand": { "type": "string", "description": "Brand name" },
+        "category": { "type": "string", "enum": ["food", "fashion", "electronics", "travel", "other"], "description": "Coupon category" },
+        "discount": { "type": "string", "description": "Discount value (e.g., 50% OFF)" },
+        "expiryDate": { "type": "string", "format": "date", "description": "Expiry date" },
+        "price": { "type": "number", "description": "Selling price" },
+        "sellerId": { "type": "string", "description": "UID of the seller" },
+        "buyerId": { "type": "string", "description": "UID of the buyer" },
+        "status": { "type": "string", "enum": ["active", "sold", "expired", "pending"], "description": "Coupon status" },
+        "imageUrl": { "type": "string", "description": "Coupon image URL" },
+        "location": { "type": "string", "description": "Location for local deals" },
+        "isVerified": { "type": "boolean", "description": "Whether the coupon is verified by admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "brand", "category", "discount", "expiryDate", "price", "sellerId", "status"]
+    },
+    "CouponCode": {
+      "title": "CouponCode",
+      "description": "Private coupon code",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "The actual coupon code" }
+      },
+      "required": ["code"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Transaction history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction ID" },
+        "userId": { "type": "string", "description": "UID of the user involved" },
+        "couponId": { "type": "string", "description": "UID of the coupon" },
+        "amount": { "type": "number", "description": "Transaction amount" },
+        "type": { "type": "string", "enum": ["buy", "sell", "withdraw"], "description": "Transaction type" },
+        "status": { "type": "string", "enum": ["success", "pending", "failed"], "description": "Transaction status" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Transaction timestamp" }
+      },
+      "required": ["userId", "amount", "type", "status", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles"
+    },
+    "/coupons/{couponId}": {
+      "schema": "Coupon",
+      "description": "Coupon listings"
+    },
+    "/coupon_codes/{couponId}": {
+      "schema": "CouponCode",
+      "description": "Private coupon codes"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Transaction history"
+    },
+    "/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Coupon categories"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    }
+  }
+}
